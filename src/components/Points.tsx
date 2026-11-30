@@ -99,7 +99,7 @@ export function Points({ data }: { data: Data }) {
     marker.current = null
     const point = current && points[current.raw]
     if (!point || !current) return
-    marker.current = L.circleMarker(point, { radius: 11, color: '#1f2a24', weight: 3, fillColor: CHAIN_COLOR[current.ch], fillOpacity: 0.95, interactive: false }).addTo(m)
+    marker.current = L.circleMarker(point, { radius: 11, color: '#111111', weight: 3, fillColor: CHAIN_COLOR[current.ch], fillOpacity: 0.95, interactive: false }).addTo(m)
   }, [current, points])
 
   function applyTyped() {

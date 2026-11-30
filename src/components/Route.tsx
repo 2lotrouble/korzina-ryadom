@@ -6,10 +6,6 @@ import { kmText, planRoute, ROAD_FACTOR, routeText, vehicleHint, yandexLinks } f
 import { addBaseLayer } from '../lib/tiles'
 import { formatDate, formatRange, weekdayShort } from '../lib/time'
 
-type Picking = 'start' | 'extra' | null
-interface Extra extends LatLon {
-  label: string
-}
 interface Stop extends LatLon {
   key: string
   title: string
@@ -18,12 +14,11 @@ interface Stop extends LatLon {
   approximate: boolean
 }
 
-const LETTERS = 'АБВГДЕЖЗИКЛМНОПРСТ'
 /** В большом городе одна НКО забирает продукты не из всех магазинов: для примера отмечаем несколько у центра */
 const SAMPLE_FROM = 12
 const SAMPLE_SIZE = 6
 
-function pin(text: string, kind: 'stop' | 'start' | 'extra'): L.DivIcon {
+function pin(text: string, kind: 'stop' | 'start'): L.DivIcon {
   return L.divIcon({ className: '', html: `<span class="route-pin route-pin--${kind}">${text}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] })
 }
 
@@ -37,7 +32,6 @@ function closing(store: Store, day: string | null): { date: string; to: string |
 /**
  * Маршрут вывоза для координатора НКО: в каком порядке объехать свои магазины после акции,
  * сколько примерно килограммов забирать и какая нужна машина. Только открытые данные — адреса магазинов.
- * Точки без адреса (например, куда отвезти набор) ставятся касанием по карте и нигде не сохраняются.
  */
 export function Route({ data }: { data: Data }) {
   const { campaign, cities, stores } = data
@@ -65,9 +59,8 @@ export function Route({ data }: { data: Data }) {
   /** отметки ещё те, что поставил сайт для примера */
   const [sample, setSample] = useState(() => initialOff(initialCity).size > 0)
   const [start, setStart] = useState<LatLon | null>(null)
-  const [extras, setExtras] = useState<Extra[]>([])
   const [roundTrip, setRoundTrip] = useState(true)
-  const [picking, setPicking] = useState<Picking>(null)
+  const [picking, setPicking] = useState(false)
   const [note, setNote] = useState('')
 
   const city = cityIndex !== null ? cities[cityIndex] : null
@@ -82,8 +75,8 @@ export function Route({ data }: { data: Data }) {
   )
 
   const stops: Stop[] = useMemo(
-    () => [
-      ...chosen.map((store) => {
+    () =>
+      chosen.map((store) => {
         const end = closing(store, day)
         const expected = expectedKg(campaign.id, store.id)
         return {
@@ -96,9 +89,7 @@ export function Route({ data }: { data: Data }) {
           approximate: store.pr === 'c',
         }
       }),
-      ...extras.map((extra, i) => ({ key: `extra-${i}`, lat: extra.lat, lon: extra.lon, title: extra.label, note: 'точка без адреса', kg: 0, approximate: false })),
-    ],
-    [chosen, extras, day, campaign.id],
+    [chosen, day, campaign.id],
   )
 
   const plan = useMemo(() => (origin && stops.length ? planRoute(origin, stops, roundTrip) : null), [origin, stops, roundTrip])
@@ -115,7 +106,7 @@ export function Route({ data }: { data: Data }) {
   const element = useRef<HTMLDivElement>(null)
   const map = useRef<L.Map | null>(null)
   const layer = useRef<L.LayerGroup | null>(null)
-  const pickingRef = useRef<Picking>(null)
+  const pickingRef = useRef(false)
   pickingRef.current = picking
 
   const hasCity = cityIndex !== null
@@ -126,13 +117,9 @@ export function Route({ data }: { data: Data }) {
     addBaseLayer(m)
     layer.current = L.layerGroup().addTo(m)
     m.on('click', (event: L.LeafletMouseEvent) => {
-      const point = { lat: event.latlng.lat, lon: event.latlng.lng }
-      if (pickingRef.current === 'start') {
-        setStart(point)
-        setPicking(null)
-      } else if (pickingRef.current === 'extra') {
-        setExtras((list) => (list.length < LETTERS.length ? [...list, { ...point, label: `Точка ${LETTERS[list.length]}` }] : list))
-      }
+      if (!pickingRef.current) return
+      setStart({ lat: event.latlng.lat, lon: event.latlng.lng })
+      setPicking(false)
     })
     map.current = m
     return () => {
@@ -148,13 +135,13 @@ export function Route({ data }: { data: Data }) {
     group.clearLayers()
     if (origin && ordered.length) {
       const path = [origin, ...ordered, ...(roundTrip ? [origin] : [])].map((p) => [p.lat, p.lon] as [number, number])
-      L.polyline(path, { color: '#1f8a4c', weight: 3, opacity: 0.75, dashArray: '2 7' }).addTo(group)
+      L.polyline(path, { color: '#42821b', weight: 3, opacity: 0.75, dashArray: '2 7' }).addTo(group)
     }
     for (const store of onMap) {
-      if (off.has(store.id)) L.circleMarker([store.lat, store.lon], { radius: 6, color: '#fff', weight: 1.5, fillColor: '#9aa39d', fillOpacity: 0.8 }).bindTooltip(`${store.a} — не в маршруте`).addTo(group)
+      if (off.has(store.id)) L.circleMarker([store.lat, store.lon], { radius: 6, color: '#fff', weight: 1.5, fillColor: '#9c9c9c', fillOpacity: 0.8 }).bindTooltip(`${store.a} — не в маршруте`).addTo(group)
     }
     ordered.forEach((stop, i) => {
-      L.marker([stop.lat, stop.lon], { icon: pin(String(i + 1), stop.key.startsWith('extra-') ? 'extra' : 'stop') })
+      L.marker([stop.lat, stop.lon], { icon: pin(String(i + 1), 'stop') })
         .bindTooltip(`${i + 1}. ${stop.title}`)
         .addTo(group)
     })
@@ -174,8 +161,7 @@ export function Route({ data }: { data: Data }) {
     setOff(nextOff)
     setSample(nextOff.size > 0)
     setStart(null)
-    setExtras([])
-    setPicking(null)
+    setPicking(false)
   }
 
   const toggle = (id: string) => {
@@ -309,23 +295,10 @@ export function Route({ data }: { data: Data }) {
 
           <div className="route__main">
             <div className="route__maptools">
-              <button type="button" className={`button button--small ${picking === 'start' ? 'button--primary' : ''}`} onClick={() => setPicking(picking === 'start' ? null : 'start')}>
-                {picking === 'start' ? 'Нажмите на карту — там склад' : start ? 'Переставить склад' : 'Указать склад на карте'}
+              <button type="button" className={`button button--small ${picking ? 'button--primary' : ''}`} onClick={() => setPicking(!picking)}>
+                {picking ? 'Нажмите на карту — там склад' : start ? 'Переставить склад' : 'Указать склад на карте'}
               </button>
-              <button type="button" className={`button button--small ${picking === 'extra' ? 'button--primary' : ''}`} onClick={() => setPicking(picking === 'extra' ? null : 'extra')}>
-                {picking === 'extra' ? 'Готово' : 'Добавить точку без адреса'}
-              </button>
-              {extras.length > 0 && (
-                <button type="button" className="button button--small" onClick={() => setExtras([])}>
-                  Убрать точки ({extras.length})
-                </button>
-              )}
             </div>
-            {picking === 'extra' && (
-              <p className="hint">
-                Нажимайте на карту — каждая точка войдёт в маршрут. Имён и адресов сайт не спрашивает: точки живут только на этой странице и исчезнут, когда вы её закроете.
-              </p>
-            )}
             {/* класс меняем у обёртки: у самой карты Leaflet держит свои классы, и React не должен их затирать */}
             <div className={picking ? 'route__mapwrap route__mapwrap--picking' : 'route__mapwrap'}>
               <div ref={element} className="route__map" />

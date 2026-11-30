@@ -77,10 +77,9 @@ export function Basket({ campaignTitle }: { campaignTitle: string }) {
         <h2>Что купить</h2>
         <p>Подойдёт всё, что долго хранится: крупы, макароны, консервы, детское питание. Выберите готовый набор или соберите свой.</p>
         <p className="basket__protein">
-          <em className="product__tag">белок</em> Фонд отмечает: семьи с низким доходом часто отказываются от мяса, рыбы и молочного в пользу хлеба и картофеля. Банка тушёнки, рыбы
-          или фасоли помогает это восполнить.{' '}
+          <em className="product__tag">белок</em> На мясе и рыбе семьи экономят в первую очередь. Добавьте банку тушёнки, рыбы или фасоли.{' '}
           <a href={PROTEIN_SOURCE} target="_blank" rel="noreferrer">
-            Источник
+            Откуда это известно
           </a>
         </p>
       </div>
@@ -154,7 +153,7 @@ export function Basket({ campaignTitle }: { campaignTitle: string }) {
                 В октябре один магазин за три дня акции собирал в среднем около {AVERAGE_KG_PER_STORE} кг. Ваш набор — {Math.max(1, Math.round((sum.kg / AVERAGE_KG_PER_STORE) * 100))}% такого сбора: каждая пачка заметна.
               </p>
               <p className={hasProtein(items) ? 'summary__protein summary__protein--ok' : 'summary__protein'}>
-                {hasProtein(items) ? 'В наборе есть белок — его в помощи не хватает чаще всего.' : 'В наборе нет мяса, рыбы или фасоли. Добавьте одну банку — так набор станет полноценнее.'}
+                {hasProtein(items) ? 'В наборе есть белок — его не хватает чаще всего.' : 'В наборе нет мяса, рыбы или фасоли. Добавьте одну банку.'}
               </p>
               <div className="basket__actions">
                 <button type="button" className="button button--primary" onClick={copyList}>

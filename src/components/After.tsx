@@ -1,4 +1,4 @@
-import { activeWays, averageKg, expectedResultDate, nextCheckDate, pastRanges, reminderIcs, resultFor, RESULTS, tonsText, type CampaignResult, type Way } from '../lib/after'
+import { activeWays, averageKg, expectedResultDate, nextCheckDate, reminderIcs, resultFor, RESULTS, tonsText, type CampaignResult, type Way } from '../lib/after'
 import type { Campaign } from '../lib/data'
 import { downloadFile } from '../lib/links'
 import { formatDate, formatRange, type Now } from '../lib/time'
@@ -8,7 +8,18 @@ export const FUND_NEWS = 'https://выручаем.рф/news'
 const siteUrl = () => `${location.origin}${location.pathname}`
 const rubText = (rub: number) => `${(rub / 1_000_000).toFixed(1).replace('.', ',')} млн ₽`
 
-/** Одна строка про итог: «почти 120 тонн продуктов на 22,9 млн ₽ из 1 723 магазинов» */
+/** Коротко, для покупателя: «почти 120 тонн — около 70 кг с каждого магазина» */
+export function ShortResult({ result }: { result: CampaignResult }) {
+  const kg = averageKg(result)
+  return (
+    <>
+      {tonsText(result)}
+      {kg ? <> — около {kg} кг с каждого магазина</> : null}
+    </>
+  )
+}
+
+/** Полная строка про итог: «почти 120 тонн продуктов на 22,9 млн ₽ из 1 723 магазинов» */
 export function ResultLine({ result }: { result: CampaignResult }) {
   const kg = averageKg(result)
   return (
@@ -49,15 +60,11 @@ export function WaitingResult({ campaign, now, storeId }: { campaign: Campaign; 
   return (
     <>
       <p>
-        {stillAhead ? (
-          <>Фонд публикует итоги через две-три недели после акции — ждём около {formatDate(expected)}.</>
-        ) : (
-          <>Фонд пока не опубликовал итоги этой акции. Они появятся в новостях фонда и на этой странице.</>
-        )}
+        {stillAhead ? <>Фонд подведёт итоги примерно {formatDate(expected)}.</> : <>Фонд ещё не подвёл итоги. Они появятся здесь и в новостях фонда.</>}
         {previous && (
           <>
             {' '}
-            Для сравнения, итог {previous.adjective} акции: <ResultLine result={previous} />.
+            В прошлый раз собрали <ShortResult result={previous} />.
           </>
         )}
       </p>
@@ -69,7 +76,7 @@ export function WaitingResult({ campaign, now, storeId }: { campaign: Campaign; 
         )}
         {previous && (
           <a href={previous.url} target="_blank" rel="noreferrer">
-            Итоги {previous.adjective} акции
+            Итоги прошлой акции
           </a>
         )}
       </div>
@@ -79,12 +86,9 @@ export function WaitingResult({ campaign, now, storeId }: { campaign: Campaign; 
 
 export function NextCampaign({ campaign, now }: { campaign: Campaign; now: Now }) {
   const check = nextCheckDate(campaign.dates[0])
-  const ranges = [...pastRanges(campaign.id), campaign.dates].map(formatRange).join(', ')
   return (
     <>
-      <p>
-        Последние акции шли с шагом около четырёх недель: {ranges}. Как только фонд опубликует новый список магазинов, он появится на этом сайте.
-      </p>
+      <p>Акция проходит примерно раз в четыре недели. Новый список магазинов появится здесь, как только фонд его опубликует.</p>
       <div className="after__actions">
         {now.date < check && (
           <button type="button" className="button button--small" onClick={() => remindNext(campaign)}>
@@ -102,7 +106,7 @@ export function NextCampaign({ campaign, now }: { campaign: Campaign; now: Now }
 export function WayCard({ way }: { way: Way }) {
   return (
     <article>
-      <span className="after__label">{way.id === 'news' ? 'Чтобы не пропустить' : 'Помочь сегодня'}</span>
+      <span className="after__label">Помочь сегодня</span>
       <b>{way.title}</b>
       <p>{way.text}</p>
       <a href={way.url} target="_blank" rel="noreferrer">
@@ -120,7 +124,7 @@ export function After({ campaign, now }: { campaign: Campaign; now: Now }) {
     <section className="section" id="now">
       <div className="section__head">
         <h2>Акция прошла. Что дальше</h2>
-        <p>Волонтёров в магазинах сейчас нет, но помочь можно и между акциями. А ещё — узнать, сколько собрали, и не пропустить следующую.</p>
+        <p>Волонтёров в магазинах сейчас нет. Но помочь можно и сегодня.</p>
       </div>
 
       <div className="why after">
@@ -130,7 +134,7 @@ export function After({ campaign, now }: { campaign: Campaign; now: Now }) {
             <>
               <b>{tonsText(result)}</b>
               <p>
-                Итог акции {formatRange(result.dates)}: <ResultLine result={result} />.
+                Столько собрали {formatRange(result.dates)}: <ResultLine result={result} />.
               </p>
               <a href={result.url} target="_blank" rel="noreferrer">
                 Итоги на сайте фонда

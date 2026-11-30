@@ -27,14 +27,14 @@ export async function makeShareImage(options: { portions: number; portionsWord: 
   canvas.height = H
   const ctx = canvas.getContext('2d')!
 
-  ctx.fillStyle = '#faf7f1'
+  ctx.fillStyle = '#f8f8f8'
   ctx.fillRect(0, 0, W, H)
 
   // тёплые круги в углу вместо иллюстрации
   for (const [x, y, r, color] of [
-    [1060, 120, 220, '#f6c453'],
-    [1180, 380, 160, '#e4572e'],
-    [930, 560, 130, '#1f8a4c'],
+    [1060, 120, 220, '#ffd732'],
+    [1180, 380, 160, '#e64646'],
+    [930, 560, 130, '#5faf2d'],
   ] as [number, number, number, string][]) {
     ctx.beginPath()
     ctx.arc(x, y, r, 0, Math.PI * 2)
@@ -42,11 +42,11 @@ export async function makeShareImage(options: { portions: number; portionsWord: 
     ctx.fill()
   }
 
-  ctx.fillStyle = '#166b3a'
+  ctx.fillStyle = '#2f6212'
   ctx.font = `600 28px ${FONT}`
   ctx.fillText(`АКЦИЯ «${options.campaign.toUpperCase()}»`, 72, 104)
 
-  ctx.fillStyle = '#1f2a24'
+  ctx.fillStyle = '#111111'
   ctx.font = `700 76px ${FONT}`
   let y = 204
   for (const line of wrap(ctx, 'Я покупаю на одну пачку больше', 760)) {
@@ -58,11 +58,11 @@ export async function makeShareImage(options: { portions: number; portionsWord: 
     const label = `≈ ${options.portions} ${options.portionsWord} еды`
     ctx.font = `700 44px ${FONT}`
     const width = ctx.measureText(label).width + 56
-    ctx.fillStyle = '#1f2a24'
+    ctx.fillStyle = '#111111'
     ctx.beginPath()
     ctx.roundRect(72, y - 22, width, 76, 38)
     ctx.fill()
-    ctx.fillStyle = '#f6c453'
+    ctx.fillStyle = '#ffd732'
     ctx.fillText(label, 100, y + 31)
     y += 108
   }
@@ -74,7 +74,7 @@ export async function makeShareImage(options: { portions: number; portionsWord: 
     y += 42
   }
 
-  ctx.fillStyle = '#1f2a24'
+  ctx.fillStyle = '#111111'
   ctx.font = `600 30px ${FONT}`
   ctx.fillText(`Найдите магазин рядом: ${options.site}`, 72, H - 56)
 

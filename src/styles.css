@@ -1,19 +1,25 @@
 :root {
-  --paper: #faf7f1;
+  /* Палитра и скругления — как на сайте фонда «Выручаем» (выручаем.рф), чтобы встроенная карта не выглядела чужой.
+     Сменить оформление — поправить эти переменные. */
+  --paper: #f8f8f8;
   --card: #ffffff;
-  --ink: #1f2a24;
-  --muted: #66716a;
-  --line: #e6e1d6;
-  --green: #1f8a4c;
-  --green-dark: #166b3a;
-  --green-soft: #e6f4ea;
-  --warm: #e4572e;
-  --warm-soft: #fdeee8;
-  --sun: #f6c453;
-  --sun-soft: #fff6dc;
+  --ink: #111111;
+  --muted: #5f5f5f;
+  --line: #e5e5e5;
+  /* фирменный зелёный фонда — для крупных пятен и иллюстраций */
+  --brand: #5faf2d;
+  --brand-light: #c8e7b1;
+  /* тот же зелёный темнее — для кнопок и текста: белые буквы на нём читаются (контраст 4,7:1) */
+  --green: #42821b;
+  --green-dark: #2f6212;
+  --green-soft: #e6f3da;
+  --warm: #e64646;
+  --warm-soft: #fdecec;
+  --sun: #ffd732;
+  --sun-soft: #fff6cf;
   --blue: #2f6fed;
-  --radius: 18px;
-  --shadow: 0 1px 2px rgb(31 42 36 / 6%), 0 8px 24px rgb(31 42 36 / 6%);
+  --radius: 24px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 5%), 0 8px 24px rgb(0 0 0 / 5%);
   --font: 'Golos Text Variable', 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -219,7 +225,7 @@ main,
   padding: 14px 18px;
   border-radius: var(--radius);
   background: var(--sun-soft);
-  border: 1px solid #f0dfa8;
+  border: 1px solid #f2e08c;
 }
 
 .banner p {
@@ -228,7 +234,7 @@ main,
 
 .banner--live {
   background: var(--green-soft);
-  border-color: #bfe3cb;
+  border-color: #c8e7b1;
 }
 
 .banner--demo {
@@ -246,9 +252,9 @@ main,
   min-height: 48px;
   padding: 0 20px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 999px;
   background: var(--card);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   color: var(--ink);
   white-space: nowrap;
@@ -259,8 +265,8 @@ main,
 }
 
 .button:hover {
-  border-color: #cfc8b8;
-  background: #fdfcf9;
+  border-color: #cfcfcf;
+  background: #fafafa;
 }
 
 .button:active {
@@ -285,8 +291,8 @@ main,
 
 .button--small {
   min-height: 38px;
-  padding: 0 14px;
-  border-radius: 11px;
+  padding: 0 16px;
+  border-radius: 999px;
   font-size: 14px;
 }
 
@@ -323,7 +329,7 @@ main,
 }
 
 .chip:hover {
-  border-color: #cfc8b8;
+  border-color: #cfcfcf;
 }
 
 .chip i,
@@ -348,7 +354,7 @@ main,
 
 .chip--live i {
   background: var(--green);
-  box-shadow: 0 0 0 4px rgb(31 138 76 / 20%);
+  box-shadow: 0 0 0 4px rgb(95 175 45 / 20%);
 }
 
 .hint {
@@ -360,7 +366,7 @@ main,
   padding: 10px 14px;
   border-radius: 12px;
   background: var(--warm-soft);
-  color: #8a3115;
+  color: #8f2424;
 }
 
 .hint--center {
@@ -406,7 +412,7 @@ main,
 }
 
 .search__field input::placeholder {
-  color: #98a19b;
+  color: #9c9c9c;
 }
 
 .search__list {
@@ -466,7 +472,7 @@ main,
   overflow: hidden;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  background: #e8ebe6;
+  background: #e9e9e9;
 }
 
 .map {
@@ -497,8 +503,8 @@ main,
 }
 
 .map__legend .dashed {
-  background: #c9cfca;
-  border: 1.5px dashed #6b756e;
+  background: #cccccc;
+  border: 1.5px dashed #6e6e6e;
 }
 
 .bubble {
@@ -511,15 +517,15 @@ main,
   background: var(--green);
   color: #fff;
   font: 700 13px/1 var(--font);
-  box-shadow: 0 2px 8px rgb(31 42 36 / 30%);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 30%);
   cursor: pointer;
   transition: transform 0.12s;
 }
 
 .bubble--group {
   box-shadow:
-    0 0 0 5px rgb(31 138 76 / 22%),
-    0 2px 8px rgb(31 42 36 / 30%);
+    0 0 0 5px rgb(95 175 45 / 22%),
+    0 2px 8px rgb(0 0 0 / 30%);
 }
 
 .bubble:hover {
@@ -560,7 +566,7 @@ main,
   font-size: 14px;
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgb(22 107 58 / 35%);
+  text-decoration-color: rgb(47 98 18 / 35%);
   text-underline-offset: 3px;
 }
 
@@ -605,7 +611,7 @@ main,
   display: grid;
   gap: 10px;
   padding: 20px;
-  border: 1px dashed #d5cebd;
+  border: 1px dashed #d2d2d2;
   border-radius: var(--radius);
 }
 
@@ -635,7 +641,7 @@ main,
 }
 
 .card--done .card__address {
-  color: #4b554f;
+  color: #4f4f4f;
 }
 
 .card__main {
@@ -683,7 +689,7 @@ main,
   margin-top: 6px;
   padding: 3px 10px;
   border-radius: 999px;
-  background: #eef0ed;
+  background: #efefef;
   font-size: 13px;
   font-weight: 600;
 }
@@ -727,7 +733,7 @@ main,
 }
 
 .slots__past {
-  color: #9aa39d;
+  color: #9c9c9c;
 }
 
 .slots__today span {
@@ -754,14 +760,14 @@ main,
 }
 
 .card__actions .button--route {
-  border-color: #bfe3cb;
+  border-color: #c8e7b1;
   background: var(--green-soft);
   color: var(--green-dark);
 }
 
 .card__actions .button--route:hover {
   border-color: var(--green);
-  background: #d9eedf;
+  background: #d8eec8;
 }
 
 .card__actions .button--icon {
@@ -936,7 +942,7 @@ main,
 .basket__summary .hint,
 .basket__fine,
 .summary__context {
-  color: #b9c4bd;
+  color: #c4c4c4;
   font-size: 14px;
 }
 
@@ -947,7 +953,7 @@ main,
 }
 
 .summary dt {
-  color: #b9c4bd;
+  color: #c4c4c4;
   font-size: 13px;
 }
 
@@ -1029,7 +1035,7 @@ main,
 code {
   padding: 1px 6px;
   border-radius: 6px;
-  background: #ece7db;
+  background: #ebebeb;
   font-size: 0.9em;
 }
 
@@ -1224,7 +1230,7 @@ code {
   height: 14px;
   min-width: 3px;
   border-radius: 7px;
-  background: linear-gradient(90deg, var(--green), #58b97c);
+  background: linear-gradient(90deg, var(--green), #5faf2d);
 }
 
 .bars b {
@@ -1419,7 +1425,7 @@ code {
 }
 
 .check__table tr.bad td:last-child {
-  color: #a43a17;
+  color: #b32d2d;
   font-weight: 600;
 }
 
@@ -1665,7 +1671,7 @@ code {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
-  color: #b9c4bd;
+  color: #c4c4c4;
   font-size: 14px;
 }
 
@@ -1983,7 +1989,7 @@ code {
   font-size: 14px;
 }
 .summary__protein--ok {
-  color: #b9e6c9;
+  color: #c8e7b1;
 }
 
 /* ——— Отзыв получателя о наборе ——— */
@@ -2269,9 +2275,6 @@ code {
 .route-pin--start {
   background: var(--ink);
 }
-.route-pin--extra {
-  background: var(--blue);
-}
 .route__vehicle {
   font-weight: 600;
 }
@@ -2336,6 +2339,6 @@ code {
   font-size: 14px;
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgb(22 107 58 / 35%);
+  text-decoration-color: rgb(47 98 18 / 35%);
   text-underline-offset: 3px;
 }

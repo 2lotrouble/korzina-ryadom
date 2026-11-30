@@ -5,12 +5,10 @@ import { Basket } from './components/Basket'
 import { Check } from './components/Check'
 import { Feedback } from './components/Feedback'
 import { Finder } from './components/Finder'
-import { ForFund } from './components/ForFund'
 import { HeroArt } from './components/HeroArt'
 import { Points } from './components/Points'
 import { Poster } from './components/Poster'
 import { Route } from './components/Route'
-import { Stats } from './components/Stats'
 import { Thanks } from './components/Thanks'
 import { Why } from './components/Why'
 import { loadData, plural, type Data } from './lib/data'
@@ -72,9 +70,8 @@ export function App() {
         <nav>
           <a href="#find">Найти магазин</a>
           <a href="#buy">Что купить</a>
-          <a href="#numbers">Цифры</a>
-          <a href="#fund">Для фонда</a>
-          <a href="?view=about">О проекте</a>
+          <a href="#why">Куда идут продукты</a>
+          <a href="?view=about">Для фонда</a>
         </nav>
       </header>
 
@@ -84,8 +81,7 @@ export function App() {
             <p className="hero__eyebrow">Акция «Корзина доброты» в «Пятёрочке» и «Перекрёстке»</p>
             <h1>Купите на одну пачку больше — и отдайте волонтёрам</h1>
             <p className="hero__lead">
-              В дни акции волонтёры собирают в магазинах продукты для пожилых людей и семей с детьми, которым сейчас непросто. Найдите магазин рядом, узнайте, когда там волонтёры и
-              что лучше купить.
+              В дни акции волонтёры в магазинах собирают продукты для пожилых людей и семей с детьми. Найдите магазин рядом и узнайте, что купить.
             </p>
             <ol className="hero__steps">
               <li>
@@ -126,8 +122,6 @@ export function App() {
 
         <Basket campaignTitle={data?.campaign.title ?? 'Корзина доброты'} />
         <Why />
-        {data && <Stats data={data} />}
-        {data && <ForFund campaign={data.campaign} />}
       </main>
 
       <footer className="footer">
@@ -137,7 +131,7 @@ export function App() {
           <a href={data?.campaign.newsUrl ?? 'https://выручаем.рф'} target="_blank" rel="noreferrer">
             новостью фонда
           </a>
-          . <a href="?view=about">О проекте: польза для фонда и ограничения</a>.
+          . <a href="?view=about">Для фонда и жюри: как это внедрить</a>.
         </p>
         <p>Карта: © участники OpenStreetMap.</p>
       </footer>
@@ -183,7 +177,7 @@ function PhaseBanner({ data, now, phase }: { data: Data; now: Now; phase: Phase 
           <b>
             Акция пройдёт {range} — через {days} {plural(days, ['день', 'дня', 'дней'])}.
           </b>{' '}
-          Выберите магазин и добавьте напоминание в календарь.
+          Выберите магазин и поставьте напоминание.
         </p>
       </div>
     )
@@ -193,7 +187,7 @@ function PhaseBanner({ data, now, phase }: { data: Data; now: Now; phase: Phase 
   return (
     <div className="banner">
       <p>
-        <b>Акция прошла {range}</b> в {stores}. <a href="#now">Что стало с продуктами и как помочь сейчас</a> — ниже, а на карте видно, где она проходила.
+        <b>Акция прошла {range}.</b> Ниже — <a href="#now">что стало с продуктами и как помочь сейчас</a>.
       </p>
       {demoDate && (
         <a className="button button--small" href={`?demo=${demoDate}T17:30`}>

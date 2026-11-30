@@ -32,7 +32,7 @@ interface Props {
   focus: MapFocus | null
 }
 
-export const CHAIN_COLOR: Record<ChainCode, string> = { p: '#e4572e', x: '#1f8a4c' }
+export const CHAIN_COLOR: Record<ChainCode, string> = { p: '#e64646', x: '#42821b' }
 /** с этого масштаба видны отдельные магазины */
 export const STORE_ZOOM = 9
 const RUSSIA: L.LatLngBoundsExpression = [
@@ -44,7 +44,7 @@ function markerStyle(store: Store, kind: StatusKind, selected: boolean): L.Circl
   const approximate = store.pr === 'c'
   return {
     radius: selected ? 11 : kind === 'now' ? 8 : 7,
-    color: selected ? '#1f2a24' : '#ffffff',
+    color: selected ? '#111111' : '#ffffff',
     weight: selected ? 3 : 1.5,
     fillColor: CHAIN_COLOR[store.ch],
     fillOpacity: kind === 'done' ? 0.55 : approximate ? 0.45 : 0.95,
