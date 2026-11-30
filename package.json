@@ -13,6 +13,8 @@
     "data:fetch": "node scripts/fetch-table.mjs",
     "data:geocode": "node scripts/geocode.mjs",
     "data:build": "node scripts/build-data.mjs",
+    "data:results": "node scripts/store-results.mjs",
+    "data:feedback": "node scripts/feedback.mjs",
     "data": "npm run data:geocode && npm run data:build"
   },
   "dependencies": {

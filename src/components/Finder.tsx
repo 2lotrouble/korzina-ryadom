@@ -473,6 +473,11 @@ function StoreCard({ store, km, data, now, selected, showCity, onSelect }: CardP
             В календарь
           </button>
         )}
+        {status.kind === 'done' && (
+          <a className="button button--small" href={`?view=thanks&store=${store.id}`}>
+            Что стало с продуктами
+          </a>
+        )}
         <button type="button" className="button button--small" onClick={onShare}>
           Поделиться
         </button>

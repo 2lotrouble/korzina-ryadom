@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { AVERAGE_KG_PER_STORE, PRESETS, PRODUCTS, listText, totals } from '../lib/basket'
+import { AVERAGE_KG_PER_STORE, PRESETS, PRODUCTS, PROTEIN_SOURCE, hasProtein, listText, totals } from '../lib/basket'
 import { plural } from '../lib/data'
 import { share } from '../lib/links'
 import { makeShareImage } from '../lib/shareImage'
@@ -76,6 +76,13 @@ export function Basket({ campaignTitle }: { campaignTitle: string }) {
       <div className="section__head">
         <h2>Что купить</h2>
         <p>Подойдёт всё, что долго хранится: крупы, макароны, консервы, детское питание. Выберите готовый набор или соберите свой.</p>
+        <p className="basket__protein">
+          <em className="product__tag">белок</em> Фонд отмечает: семьи с низким доходом часто отказываются от мяса, рыбы и молочного в пользу хлеба и картофеля. Банка тушёнки, рыбы
+          или фасоли помогает это восполнить.{' '}
+          <a href={PROTEIN_SOURCE} target="_blank" rel="noreferrer">
+            Источник
+          </a>
+        </p>
       </div>
 
       <div className="presets">
@@ -99,6 +106,7 @@ export function Basket({ campaignTitle }: { campaignTitle: string }) {
                     <li key={product.id} className={n ? 'product product--on' : 'product'}>
                       <span className="product__name">
                         {product.name} <small>{product.pack}</small>
+                        {product.protein && <em className="product__tag">белок</em>}
                       </span>
                       <span className="product__price">≈ {product.price} ₽</span>
                       <span className="stepper">
@@ -144,6 +152,9 @@ export function Basket({ campaignTitle }: { campaignTitle: string }) {
               </dl>
               <p className="summary__context">
                 В октябре один магазин за три дня акции собирал в среднем около {AVERAGE_KG_PER_STORE} кг. Ваш набор — {Math.max(1, Math.round((sum.kg / AVERAGE_KG_PER_STORE) * 100))}% такого сбора: каждая пачка заметна.
+              </p>
+              <p className={hasProtein(items) ? 'summary__protein summary__protein--ok' : 'summary__protein'}>
+                {hasProtein(items) ? 'В наборе есть белок — его в помощи не хватает чаще всего.' : 'В наборе нет мяса, рыбы или фасоли. Добавьте одну банку — так набор станет полноценнее.'}
               </p>
               <div className="basket__actions">
                 <button type="button" className="button button--primary" onClick={copyList}>

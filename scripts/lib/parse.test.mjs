@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { parseAddress, streetVariants } from './address.mjs'
 import { parseSlots } from './slots.mjs'
+import { readStoreRows } from './csv.mjs'
+import { hashId } from './id.mjs'
+import { parseKg, storeResults } from './results.mjs'
 
 describe('адреса из таблицы фонда', () => {
   it('убирает индекс и помещения, ставит тип улицы на место', () => {
@@ -82,6 +85,30 @@ describe('время проведения', () => {
     expect(short('19-20 ноября 15-19.00 21 ноября')).toEqual(['11-19 15:00-19:00', '11-20 15:00-19:00', '11-21 ?-?'])
     expect(short('20, 21 ноября')).toEqual(['11-20 ?-?', '11-21 ?-?'])
   })
+
+  it('дата цифрами, как в таблице тульского марафона', () => {
+    expect(short('28.11.2026\nс 12:00 до 18:00')).toEqual(['11-28 12:00-18:00'])
+    expect(short('28-29.11.2026 12-18.00')).toEqual(['11-28 12:00-18:00', '11-29 12:00-18:00'])
+    expect(short('05.12.26')).toEqual(['12-05 ?-?'])
+  })
+
+  it('время с минутами не принимает за дату', () => {
+    expect(short('20 ноября с 10.12 до 18.00')).toEqual(['11-20 10:12-18:00'])
+    expect(short('с 10.12 до 18.00')).toEqual([])
+  })
+})
+
+describe('таблица с лишними колонками', () => {
+  it('находит нужные колонки, даже если фонд добавил «Регион» и «НКО»', () => {
+    const csv = [
+      'Регион,Город,Адрес,ТС,Дата проведения,НКО',
+      'Тульская обл.,Тула г.,"Тульская обл., Тула г., Одоевское ш.",Пятерочка,"28.11.2026\nс 12:00 до 18:00","БФ ""Банк еды ""Русь"""',
+    ].join('\n')
+    const [row] = readStoreRows(csv)
+    expect(row.cityColumn).toBe('Тула г.')
+    expect(row.chain).toBe('Пятерочка')
+    expect(parseSlots(row.dates, 2026)).toEqual([{ date: '2026-11-28', from: '12:00', to: '18:00' }])
+  })
 })
 
 describe('ручные правки точек', async () => {
@@ -137,5 +164,38 @@ describe('улицы с типом в названии и сокращённым
   it('убирает сокращённое имя и сложные инициалы', () => {
     expect(streetVariants(parseAddress('427433, Удмуртская респ., Воткинск г., Ст.Разина ул., Дом 9а'))).toEqual(['улица Разина'])
     expect(streetVariants(parseAddress('625022, Тюменская обл., Тюмень г., Ю.-Р.Г.Эрвье ул., Дом 22'))).toEqual(['улица Эрвье'])
+  })
+})
+
+describe('итоги по магазинам из выгрузки фонда', () => {
+  const a1 = '655017, Хакасия респ., Абакан г., Ленина пр-кт, Дом 56, помещение 146Н'
+  const a2 = '353320, Краснодарский край, Абинский р-н, Абинск г., Мира ул., Дом 35'
+
+  it('понимает вес, записанный по-разному', () => {
+    expect(parseKg('73')).toBe(73)
+    expect(parseKg('73,5 кг')).toBe(73.5)
+    expect(parseKg('1 250')).toBe(1250)
+    expect(parseKg('много')).toBeNull()
+    expect(parseKg('')).toBeNull()
+  })
+
+  it('сопоставляет адрес с номером магазина и складывает дни', () => {
+    const csv = ['Адрес,Кг', `"${a1}",40`, `"${a1}","33,5"`, `"${a2}",12`].join('\n')
+    const { byId, unknown, bad } = storeResults(csv, new Set([hashId(a1), hashId(a2)]))
+    expect(byId).toEqual({ [hashId(a1)]: 73.5, [hashId(a2)]: 12 })
+    expect(unknown).toEqual([])
+    expect(bad).toEqual([])
+  })
+
+  it('читает выгрузку из Excel с точкой с запятой и замечает чужие адреса', () => {
+    const csv = ['Магазин;Адрес;Вес', `П-1;${a2};58`, 'П-2;Неизвестная ул., 1;10', `П-3;${a2};нет данных`].join('\r\n')
+    const { byId, unknown, bad } = storeResults(csv, new Set([hashId(a2)]))
+    expect(byId).toEqual({ [hashId(a2)]: 58 })
+    expect(unknown).toEqual(['Неизвестная ул., 1'])
+    expect(bad).toEqual([a2])
+  })
+
+  it('без нужных колонок объясняет, чего не хватает', () => {
+    expect(() => storeResults('Город,Сумма\nТула,5')).toThrow('Адрес')
   })
 })

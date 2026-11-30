@@ -1832,3 +1832,326 @@ code {
     max-height: calc(56vh + 150px);
   }
 }
+
+/* ——— Между акциями и после пожертвования ——— */
+.after__label {
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.after__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.after__actions a {
+  font-size: 14px;
+  font-weight: 500;
+}
+.banner a:not(.button) {
+  font-weight: 500;
+}
+
+.thanks__head {
+  display: grid;
+  gap: 12px;
+  max-width: 76ch;
+}
+.thanks__where {
+  color: var(--muted);
+  font-size: 18px;
+}
+.thanks .steps,
+.thanks__cards,
+.about .steps,
+.about .why,
+.about .facts {
+  width: 100%;
+}
+.thanks .steps li,
+.about .steps li {
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.thanks .banner {
+  margin-top: 0;
+  width: 100%;
+}
+.thanks .hint a,
+.about a {
+  font-weight: 500;
+}
+
+.about__block {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  margin-top: 18px;
+}
+.about__block h2 {
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -0.02em;
+}
+.about__tour,
+.about__list {
+  display: grid;
+  gap: 10px;
+  max-width: 86ch;
+}
+.about__tour {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: tour;
+}
+.about__tour li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 2px 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  counter-increment: tour;
+}
+.about__tour li::before {
+  content: counter(tour);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+}
+.about__tour li > a {
+  font-size: 17px;
+  font-weight: 600;
+}
+.about__tour span {
+  grid-column: 2;
+  color: var(--muted);
+}
+.about__list {
+  padding-left: 20px;
+  list-style: disc;
+}
+.about__list li {
+  color: var(--muted);
+}
+.about__list b {
+  color: var(--ink);
+}
+.about code,
+.thanks code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--green-soft);
+  font-size: 0.92em;
+}
+
+/* ——— Белок в списке покупок ——— */
+.product__tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--warm-soft);
+  color: var(--warm);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.basket__protein {
+  margin-top: 10px;
+  font-size: 15px !important;
+}
+.basket__protein .product__tag {
+  margin: 0 6px 0 0;
+}
+.summary__protein {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 8%);
+  color: var(--sun);
+  font-size: 14px;
+}
+.summary__protein--ok {
+  color: #b9e6c9;
+}
+
+/* ——— Отзыв получателя о наборе ——— */
+.feedback__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  width: 100%;
+  align-items: start;
+}
+.feedback__panel {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  max-width: 640px;
+  padding: 22px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.feedback__grid .feedback__panel {
+  max-width: none;
+}
+.feedback__panel h2 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.feedback__lead {
+  font-size: 19px;
+  line-height: 1.45;
+}
+.feedback--recipient h1 {
+  font-size: clamp(30px, 7vw, 40px);
+}
+.ask-flow,
+.ask {
+  display: grid;
+  gap: 12px;
+}
+.ask {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ask legend {
+  padding: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.ask__hint,
+.ask__progress {
+  color: var(--muted);
+  font-size: 15px;
+}
+.ask__progress {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+.ask__options {
+  display: grid;
+  gap: 8px;
+}
+.ask__option {
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.ask__option--on {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+.ask__option--on::after {
+  content: '✓';
+  float: right;
+  color: var(--green-dark);
+  font-weight: 700;
+}
+.ask__nav {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+.ask__nav .button {
+  min-height: 52px;
+  padding-inline: 26px;
+  font-size: 17px;
+}
+.feedback__code {
+  padding: 16px 8px;
+  border: 2px dashed var(--green);
+  border-radius: 14px;
+  background: var(--green-soft);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: clamp(15px, 4.6vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+}
+.feedback__paste {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.feedback__paste textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+.feedback__clear {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.tally__block {
+  display: grid;
+  gap: 8px;
+}
+.tally__block h3 {
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.feedback .bars {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+.feedback .bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px 28px;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.feedback .bars i {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--green);
+  justify-self: start;
+  min-width: 6px;
+}
+.feedback .bars b {
+  text-align: right;
+}

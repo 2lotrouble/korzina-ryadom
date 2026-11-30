@@ -1,7 +1,11 @@
 // Минимальный разбор CSV: кавычки, запятые и переводы строк внутри ячеек.
 
-/** @returns {string[][]} */
-export function parseCsv(text) {
+/**
+ * @param {string} text
+ * @param {string} [delimiter] запятая у Google-таблиц, точка с запятой у выгрузок из Excel
+ * @returns {string[][]}
+ */
+export function parseCsv(text, delimiter = ',') {
   const rows = []
   let row = []
   let cell = ''
@@ -20,7 +24,7 @@ export function parseCsv(text) {
       }
     } else if (ch === '"') {
       quoted = true
-    } else if (ch === ',') {
+    } else if (ch === delimiter) {
       row.push(cell)
       cell = ''
     } else if (ch === '\n' || ch === '\r') {

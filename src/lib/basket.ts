@@ -12,16 +12,21 @@ export interface Product {
   /** сколько порций получается из упаковки; 0 — это основа для готовки, а не блюдо */
   portions: number
   group: 'Крупы и макароны' | 'Консервы' | 'Для готовки' | 'Детям' | 'К чаю'
+  /** мясо, рыба, бобовые: от них семьи с низким доходом отказываются в первую очередь */
+  protein?: true
 }
+
+/** Откуда это известно: выступление президента фонда в Общественной палате, 31 августа 2026 года */
+export const PROTEIN_SOURCE = 'https://выручаем.рф/news/palata-rf-vystuplenie'
 
 export const PRODUCTS: Product[] = [
   { id: 'grechka', name: 'Гречка', pack: '800 г', price: 85, kg: 0.8, portions: 10, group: 'Крупы и макароны' },
   { id: 'ris', name: 'Рис', pack: '800 г', price: 95, kg: 0.8, portions: 10, group: 'Крупы и макароны' },
   { id: 'makarony', name: 'Макароны', pack: '450 г', price: 55, kg: 0.45, portions: 5, group: 'Крупы и макароны' },
   { id: 'ovsyanka', name: 'Овсяные хлопья', pack: '400 г', price: 50, kg: 0.4, portions: 8, group: 'Крупы и макароны' },
-  { id: 'ryba', name: 'Рыбные консервы', pack: '240 г', price: 110, kg: 0.24, portions: 2, group: 'Консервы' },
-  { id: 'tushenka', name: 'Тушёнка', pack: '325 г', price: 190, kg: 0.325, portions: 3, group: 'Консервы' },
-  { id: 'goroshek', name: 'Горошек или фасоль', pack: '400 г', price: 90, kg: 0.4, portions: 4, group: 'Консервы' },
+  { id: 'ryba', name: 'Рыбные консервы', pack: '240 г', price: 110, kg: 0.24, portions: 2, group: 'Консервы', protein: true },
+  { id: 'tushenka', name: 'Тушёнка', pack: '325 г', price: 190, kg: 0.325, portions: 3, group: 'Консервы', protein: true },
+  { id: 'goroshek', name: 'Фасоль или горошек', pack: '400 г', price: 90, kg: 0.4, portions: 4, group: 'Консервы', protein: true },
   { id: 'maslo', name: 'Подсолнечное масло', pack: '0,9 л', price: 130, kg: 0.83, portions: 0, group: 'Для готовки' },
   { id: 'muka', name: 'Мука', pack: '1 кг', price: 60, kg: 1, portions: 0, group: 'Для готовки' },
   { id: 'sahar', name: 'Сахар', pack: '1 кг', price: 75, kg: 1, portions: 0, group: 'Для готовки' },
@@ -40,7 +45,7 @@ export interface Preset {
 
 export const PRESETS: Preset[] = [
   { id: 'one', title: 'Одна пачка', note: 'Самый простой способ помочь', items: { grechka: 1 } },
-  { id: 'base', title: 'На 150 ₽', note: 'Крупа и макароны', items: { grechka: 1, makarony: 1 } },
+  { id: 'base', title: 'На 150 ₽', note: 'Гарнир и банка фасоли', items: { makarony: 1, goroshek: 1 } },
   { id: 'dinner', title: 'На 300 ₽', note: 'Несколько полноценных ужинов', items: { grechka: 1, makarony: 1, ovsyanka: 1, ryba: 1 } },
   { id: 'week', title: 'На 500 ₽', note: 'Запас на неделю для одного человека', items: { grechka: 1, ris: 1, makarony: 1, maslo: 1, ryba: 1 } },
   { id: 'baby', title: 'Семье с малышом', note: 'Детское питание', items: { kasha: 1, pure: 2, pechenie: 1 } },
@@ -64,6 +69,8 @@ export function totals(items: Record<string, number>): Totals {
   }
   return sum
 }
+
+export const hasProtein = (items: Record<string, number>) => PRODUCTS.some((p) => p.protein && items[p.id])
 
 export function listText(items: Record<string, number>): string {
   const lines = PRODUCTS.filter((p) => items[p.id]).map((p) => `— ${p.name}, ${p.pack}${items[p.id] > 1 ? ` × ${items[p.id]}` : ''}`)

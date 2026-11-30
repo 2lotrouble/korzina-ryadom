@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react'
+import { About } from './components/About'
+import { After } from './components/After'
 import { Basket } from './components/Basket'
 import { Check } from './components/Check'
+import { Feedback } from './components/Feedback'
 import { Finder } from './components/Finder'
 import { ForFund } from './components/ForFund'
 import { HeroArt } from './components/HeroArt'
 import { Points } from './components/Points'
 import { Poster } from './components/Poster'
 import { Stats } from './components/Stats'
+import { Thanks } from './components/Thanks'
 import { Why } from './components/Why'
 import { loadData, plural, type Data } from './lib/data'
 import { campaignPhase, daysUntil, formatDate, formatRange, useNow, type Now, type Phase } from './lib/time'
@@ -20,14 +24,28 @@ export function App() {
     loadData().then(setData, (err: Error) => setError(err.message))
   }, [])
 
+  // разделы появляются после загрузки данных, поэтому ссылку с якорем (…/#now, …/#buy) докручиваем сами
+  useEffect(() => {
+    if (!data || !location.hash) return
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    if (target) requestAnimationFrame(() => target.scrollIntoView())
+  }, [data])
+
   const phase = data ? campaignPhase(data.campaign.dates, now) : 'after'
   const params = new URLSearchParams(location.search)
   const view = params.get('view')
 
-  if (view === 'poster' || view === 'check' || view === 'embed' || view === 'points') {
+  if (view === 'poster' || view === 'check' || view === 'embed' || view === 'points' || view === 'thanks' || view === 'about' || view === 'feedback') {
     if (error) return <p className="hint hint--warn hint--center">{error}</p>
     if (!data) return <p className="hint hint--center">Загружаю список магазинов…</p>
-    if (view === 'poster') return <Poster data={data} store={data.stores.find((s) => s.id === params.get('store')) ?? null} />
+    const store = data.stores.find((s) => s.id === params.get('store')) ?? null
+    if (view === 'poster') return <Poster data={data} store={store} thanks={params.get('kind') === 'thanks'} />
+    if (view === 'thanks') return <Thanks data={data} store={store} now={now} phase={phase} example={params.get('example') === '1'} />
+    if (view === 'about') return <About data={data} />
+    if (view === 'feedback') {
+      const mode = params.get('mode')
+      return <Feedback data={data} mode={mode === 'curator' || mode === 'sticker' ? mode : 'recipient'} />
+    }
     if (view === 'check') return <Check data={data} />
     if (view === 'points') return <Points data={data} />
     return (
@@ -54,6 +72,7 @@ export function App() {
           <a href="#buy">Что купить</a>
           <a href="#numbers">Цифры</a>
           <a href="#fund">Для фонда</a>
+          <a href="?view=about">О проекте</a>
         </nav>
       </header>
 
@@ -100,6 +119,7 @@ export function App() {
 
         {error && <p className="hint hint--warn hint--center">{error}</p>}
         {!data && !error && <p className="hint hint--center">Загружаю список магазинов…</p>}
+        {data && phase === 'after' && !now.demo && <After campaign={data.campaign} now={now} />}
         {data && <Finder data={data} now={now} phase={phase} />}
 
         <Basket campaignTitle={data?.campaign.title ?? 'Корзина доброты'} />
@@ -115,7 +135,7 @@ export function App() {
           <a href={data?.campaign.newsUrl ?? 'https://выручаем.рф'} target="_blank" rel="noreferrer">
             новостью фонда
           </a>
-          .
+          . <a href="?view=about">О проекте: польза для фонда и ограничения</a>.
         </p>
         <p>Карта: © участники OpenStreetMap.</p>
       </footer>
@@ -171,7 +191,7 @@ function PhaseBanner({ data, now, phase }: { data: Data; now: Now; phase: Phase 
   return (
     <div className="banner">
       <p>
-        <b>Акция прошла {range}</b> в {stores}. Следующую фонд обычно проводит через месяц. Ниже — где она проходила.
+        <b>Акция прошла {range}</b> в {stores}. <a href="#now">Что стало с продуктами и как помочь сейчас</a> — ниже, а на карте видно, где она проходила.
       </p>
       {demoDate && (
         <a className="button button--small" href={`?demo=${demoDate}T17:30`}>

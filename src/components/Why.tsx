@@ -12,8 +12,8 @@ export function Why() {
         <article>
           <b>Почти 120 тонн</b>
           <p>продуктов и товаров первой необходимости покупатели передали за три дня октябрьской акции в 1 723 магазинах.</p>
-          <a href={`${FUND}/news/otchet-oktyabr-2026`} target="_blank" rel="noreferrer">
-            Отчёт фонда за октябрь 2026
+          <a href={`${FUND}/news/itogi-korzina-dobroty-oktyabr`} target="_blank" rel="noreferrer">
+            Итоги октябрьской акции
           </a>
         </article>
         <article>

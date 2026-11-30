@@ -12,6 +12,7 @@
     "allowJs": true,
     "checkJs": false,
     "isolatedModules": true,
+    "resolveJsonModule": true,
     "noEmit": true,
     "types": ["vite/client"]
   },
