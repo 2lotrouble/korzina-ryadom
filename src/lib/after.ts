@@ -209,3 +209,17 @@ export function feedbackView(summary: FeedbackSummary | undefined): FeedbackView
 
 /** Что ответили получатели наборов этой акции; null, пока ответов меньше десяти */
 export const feedbackFor = (campaignId: string) => feedbackView(FEEDBACK[campaignId])
+
+/**
+ * Сколько килограммов ждать от магазина при вывозе: его собственная цифра, если фонд ею поделился,
+ * иначе средний сбор одного магазина по последней акции, для которой фонд назвал число магазинов.
+ */
+export function expectedKg(campaignId: string, storeId: string): { kg: number; exact: boolean } | null {
+  const exact = STORE_KG[campaignId]?.[storeId]
+  if (exact !== undefined) return { kg: exact, exact: true }
+  for (const result of RESULTS) {
+    const kg = averageKg(result)
+    if (kg !== null) return { kg, exact: false }
+  }
+  return null
+}

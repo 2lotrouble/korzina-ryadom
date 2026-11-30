@@ -9,6 +9,7 @@ import { ForFund } from './components/ForFund'
 import { HeroArt } from './components/HeroArt'
 import { Points } from './components/Points'
 import { Poster } from './components/Poster'
+import { Route } from './components/Route'
 import { Stats } from './components/Stats'
 import { Thanks } from './components/Thanks'
 import { Why } from './components/Why'
@@ -35,13 +36,14 @@ export function App() {
   const params = new URLSearchParams(location.search)
   const view = params.get('view')
 
-  if (view === 'poster' || view === 'check' || view === 'embed' || view === 'points' || view === 'thanks' || view === 'about' || view === 'feedback') {
+  if (view === 'poster' || view === 'check' || view === 'embed' || view === 'points' || view === 'thanks' || view === 'about' || view === 'feedback' || view === 'route') {
     if (error) return <p className="hint hint--warn hint--center">{error}</p>
     if (!data) return <p className="hint hint--center">Загружаю список магазинов…</p>
     const store = data.stores.find((s) => s.id === params.get('store')) ?? null
     if (view === 'poster') return <Poster data={data} store={store} thanks={params.get('kind') === 'thanks'} />
     if (view === 'thanks') return <Thanks data={data} store={store} now={now} phase={phase} example={params.get('example') === '1'} />
     if (view === 'about') return <About data={data} />
+    if (view === 'route') return <Route data={data} />
     if (view === 'feedback') {
       const mode = params.get('mode')
       return <Feedback data={data} mode={mode === 'curator' || mode === 'sticker' ? mode : 'recipient'} />

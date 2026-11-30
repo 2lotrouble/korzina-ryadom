@@ -379,6 +379,9 @@ export function Finder({ data, now, phase }: Props) {
                 <button type="button" onClick={downloadCity} title="Список магазинов города с понятными адресами">
                   Скачать список
                 </button>
+                <a href={`?view=route&city=${cities[cityIndex].name.replace(/ /g, '%20')}`} title="Для координатора НКО: в каком порядке объехать магазины и забрать продукты">
+                  Маршрут вывоза
+                </a>
               </div>
               {linkNote && (
                 <span className="card__note" role="status">
